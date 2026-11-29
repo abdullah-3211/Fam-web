@@ -10,8 +10,48 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+#abdCloudGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,8,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#abdCloudGate.hidden{display:none}
+#abdCloudGate .abd-cloud-card{width:min(100%,420px);padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(145deg,#111a2b,#080d18);color:#f4f7ff;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+#abdCloudGate h2{margin:0 0 9px;font-size:24px}
+#abdCloudGate p{color:#c4ccdc;line-height:1.55}
+#abdCloudGate label{display:block;margin:18px 0 7px;color:#dce4f4;font-size:13px}
+#abdCloudGate input{box-sizing:border-box;width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#080f1d;color:white;font-size:15px}
+#abdCloudGate button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#d9e5ff;color:#0b1730;font-weight:700;font-size:15px}
+#abdCloudGate button:disabled{opacity:.6}
+#abdCloudGate .abd-otp-copy{margin:14px 0 8px;font-size:14px}
+#abdCloudGate .abd-cloud-secondary{background:transparent;color:#cbd8f0;border:1px solid rgba(255,255,255,.2);margin-top:9px}
+#abdCloudGate [hidden]{display:none!important}
+#abdCloudStatus{min-height:40px;margin-top:14px;font-size:13px;color:#b8d5ff}
+#abdCloudStatus.error{color:#ffb6b6}
+</style>
+
 </head>
+
 <body>
 
 <!-- Backgrounds -->
@@ -30,7 +70,7 @@
 
 <div class="screen hidden" id="authHost" aria-label="Sign in"></div>
 <template id="authTpl">
-<link rel="stylesheet" href="auth.css">
+
 
 <canvas id="web" aria-hidden="true"></canvas>
 
@@ -198,12 +238,12 @@
       <h1 class="page-title" id="projectsTitle">Projects</h1>
     </div>
     <div class="page-actions">
-      <button class="white-clay dark" type="button" id="backBtn">Back</button>
-      <button class="white-clay" type="button" id="newProjectBtn">+ Add new project</button>
       <button class="icon-btn" type="button" id="aboutBtnProjects" aria-label="About us" title="About us"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg></button>
       <button class="icon-btn" type="button" id="settingsBtn" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
+      <button class="white-clay" type="button" id="newProjectBtn">+ Add new project</button>
+      <button class="white-clay dark" type="button" id="backBtn">Back</button>
     </div>
   </div>
   <div class="page-body">
@@ -220,14 +260,21 @@
       <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
       <h1 class="page-title" id="treeTitle">Family tree</h1>
     </div>
+    <div class="tree-mark-area">
+      <button class="white-clay" type="button" id="addPersonBtn">+ Add person</button>
+      <button class="white-clay dark" type="button" id="treeBackBtn">Back</button>
+    </div>
     <div class="page-actions">
+      
       <button class="icon-btn" type="button" id="undoBtn" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <button class="icon-btn" type="button" id="redoBtn" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
-      <button class="icon-btn" type="button" id="langBtn" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></button>
-      <button class="icon-btn" type="button" id="arrangeBtn" aria-label="Arrange by generation" title="Arrange by generation"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></svg></button>
       <button class="icon-btn" type="button" id="restoreLayoutBtn" aria-label="Restore previous layout" title="Restore previous layout" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></button>
-      <button class="white-clay dark" type="button" id="treeBackBtn">Back</button>
-      <button class="white-clay" type="button" id="addPersonBtn">+ Add person</button>
+      <button class="icon-btn" type="button" id="arrangeBtn" aria-label="Arrange by generation" title="Arrange by generation"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></svg></button>
+      <button class="icon-btn" type="button" id="langBtn" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></button>
+      <button class="icon-btn" type="button" id="viewBtn" aria-pressed="false" aria-label="View only" title="View only"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      
+      
+      
     </div>
   </div>
   <p class="tree-hint" id="treeHint"></p>
@@ -240,8 +287,11 @@
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 3c-2.5 3-2.5 6 0 9s2.5 6 0 9"/><path d="M3 12c3-2.5 6-2.5 9 0s6 2.5 9 0"/></svg>
   </button>
   <div class="person-card" id="personCard" role="dialog" aria-live="polite">
+    <div class="pc-photo" id="pcPhoto"></div>
     <h3 id="pcName"></h3>
     <p id="pcInfo"></p>
+    <p id="pcBio" class="pc-bio"></p>
+    <ul id="pcEvents" class="pc-events"></ul>
     <div class="pc-rel-list" id="pcRelList"></div>
     <div class="person-card-actions">
       <button class="white-clay" type="button" id="pcAddRelative">Add relative</button>
@@ -306,6 +356,21 @@
       <div class="field">
         <span class="lbl">Date of birth (optional)</span>
         <input class="input" id="pDob" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Date of death (optional)</span>
+        <input class="input" id="pDeath" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Marriage date (optional)</span>
+        <input class="input" id="pMarriage" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Biography (optional)</span>
+        <textarea class="input" id="pBio" rows="4" maxlength="1000" placeholder="A few words about this person"></textarea>
       </div>
 
       <details class="field local-names" id="localNamesBox">
@@ -440,7 +505,7 @@
     <button class="white-clay dark" type="button" id="profileSettings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
     <button class="white-clay dark" type="button" id="profileLogout" style="display:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Log out</button>
   </div>
-  <p class="side-version" style="margin-top:auto;padding-top:8px;text-align:center;font-size:.8rem;font-weight:600;">v2.1 - updated on 17 NOV 2026</p>
+  <p class="side-version" style="margin-top:auto;padding-top:8px;text-align:center;font-size:.8rem;font-weight:600;">v2.2 - updated on 24 NOV 2026</p>
 </aside>
 
 <!-- Share page: a link for each saved project -->
@@ -545,6 +610,21 @@
     </div>
   </div>
 </section>
+<section class="screen page hidden" id="historyScreen" aria-labelledby="histTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="histTitle">Family history</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="historyBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body hist-body">
+    <h2 class="hist-section">Family events by year</h2>
+    <div id="histEvents"></div>
+  </div>
+</section>
 <section class="screen page hidden" id="aboutScreen" aria-labelledby="aboutTitle">
   <div class="page-head">
     <div>
@@ -583,7 +663,7 @@
     </section>
     <section class="setting-card">
       <h2>Version</h2>
-      <p>v2.1 - updated on 17 NOV 2026</p>
+      <p>v2.2 - updated on 24 NOV 2026</p>
     </section>
     <section class="setting-card">
       <h2>Good to know</h2>
@@ -641,6 +721,34 @@
 
 
 
-<script src="script.js" defer></script>
+
+
+
+
+<div id="abdCloudGate" role="dialog" aria-modal="true" aria-labelledby="abdCloudTitle">
+  <div class="abd-cloud-card">
+    <h2 id="abdCloudTitle">ABD FAMILY WEB</h2>
+    <p>Create a free account or sign in with your email. Your projects are private to your account.</p>
+    <form id="abdCloudLoginForm">
+      <div id="abdCloudEmailStep">
+        <label for="abdCloudEmail">Your email</label>
+        <input id="abdCloudEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+        <button id="abdCloudSubmit" type="submit">Send 6-digit code</button>
+      </div>
+      <div id="abdCloudOtpStep" hidden>
+        <p class="abd-otp-copy">Enter the 6-digit verification code sent to <strong id="abdCloudOtpEmail"></strong>.</p>
+        <label for="abdCloudOtp">Verification code</label>
+        <input id="abdCloudOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+        <button id="abdCloudVerify" type="button">Verify and continue</button>
+        <button id="abdCloudResend" type="button" class="abd-cloud-secondary">Resend code</button>
+        <button id="abdCloudChangeEmail" type="button" class="abd-cloud-secondary">Use a different email</button>
+      </div>
+    </form>
+    <div id="abdCloudStatus" role="status" aria-live="polite">Checking your secure session…</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
