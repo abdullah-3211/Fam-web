@@ -40,3 +40,12 @@ Deployment / verification notes:
 - Do not delete the legacy tables or old browser/local backups until both account tests and the owner's project migration are verified.
 
 This package includes the website-side 6-digit OTP login implementation and documents the production Site URL and Redirect URL values. It does not contain SMTP secrets.
+
+
+GOOGLE EMAIL OTP (DEC 2026)
+---------------------------
+See GOOGLE-EMAIL-OTP-SETUP.md for the deployed Google email second-factor flow.
+The Supabase Edge Function `google-email-otp` is deployed separately and is not part
+of the browser bundle. Never place OTP_SHARED_SECRET, a Supabase secret key, or a
+service-role key in script.js or any other public website file.
+This updated website ZIP has not been deployed to Vercel.

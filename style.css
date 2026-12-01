@@ -1153,3 +1153,30 @@ body.focus-mode #treeScreen .tree-mark-area { display: none !important; }
   .side-page label { display: block; margin-bottom: 12px; font-size: .9rem; }
   .side-page input { width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: #0b0b0b; color: var(--ink, #f2f4f3); box-sizing: border-box; font: inherit; }
   .side-page input:focus { outline: none; border-color: var(--green, #3cff7a); box-shadow: 0 0 0 3px rgba(60,255,122,.18); }
+
+/* Profile-launched original login page */
+#authHost{z-index:10000;background:#000;overflow:auto;}
+#authHost:not(.hidden){opacity:1;visibility:visible;pointer-events:auto;}
+#authHost main{min-height:100%;}
+
+#abdCloudGate[hidden]{display:none!important}
+
+/* Family tree top-right box: Back on top, + Add person below (swapped), and the full button text is shown without clipping in Edge */
+#treeScreen .tree-mark-area {
+  flex-direction: column-reverse;
+  width: max-content;
+  min-width: 130px;
+  max-width: calc(100vw - 28px);
+  overflow: visible;
+}
+#treeScreen .tree-mark-area .white-clay {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
